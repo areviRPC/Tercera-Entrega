@@ -1,0 +1,413 @@
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    padding-top:90px;
+
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+
+    background-image:url('imagenes/fondo_body2.jpg');
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:cover;
+    background-attachment:fixed;
+
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    position:fixed;
+    top:0;
+    width:100%;
+
+    background:rgba(10,20,40,0.95);
+
+    backdrop-filter:blur(8px);
+
+    padding:15px 25px;
+
+    z-index:1000;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.header_container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:1.6rem;
+}
+
+.nav_menu{
+    display:flex;
+    gap:12px;
+}
+
+/* ================= BOTONES ================= */
+
+.btn{
+    padding:10px 18px;
+
+    border:none;
+    border-radius:25px;
+
+    background:#1f6feb;
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:all 0.3s ease;
+}
+
+.btn:hover{
+    background:#3b82f6;
+    transform:translateY(-2px);
+}
+
+/* ================= SECCIONES ================= */
+
+.perfil,
+.habilidades,
+.proyectos,
+.experiencia{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:auto;
+
+    background:rgba(15,25,45,0.85);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    backdrop-filter:blur(5px);
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* ================= PERFIL ================= */
+
+.perfil_container{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.perfil_foto img{
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #3b82f6;
+
+    box-shadow:0 0 20px rgba(59,130,246,0.5);
+}
+
+.perfil_info{
+    flex:1;
+}
+
+.perfil_info h1{
+    background:#1f6feb;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+}
+
+.perfil_info p{
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:12px;
+
+    padding:15px;
+
+    line-height:1.6;
+}
+
+/* ================= TITULOS ================= */
+
+.titulo_seccion{
+
+    display:inline-block;
+
+    background:#1f6feb;
+
+    padding:12px 20px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+}
+
+/* ================= CARRUSELES ================= */
+
+.contenedor_proyectos{
+    display:flex;
+    justify-content:center;
+}
+
+.carrusel_proyectos{
+
+    width:100%;
+
+    min-height:250px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+/* ================= EXPERIENCIA ================= */
+
+.lista_experiencia{
+    list-style:none;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.item_experiencia{
+
+    display:flex;
+
+    gap:20px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:15px;
+
+    padding:15px;
+
+    transition:0.3s;
+}
+
+.item_experiencia:hover{
+    transform:translateY(-3px);
+}
+
+.anio{
+
+    min-width:100px;
+
+    background:#1f6feb;
+
+    border-radius:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:10px;
+}
+
+.descripcion{
+
+    flex:1;
+
+    background:rgba(255,255,255,0.05);
+
+    border-radius:12px;
+
+    padding:15px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+
+    background:rgba(10,20,40,0.95);
+
+    padding:25px;
+
+    margin-top:20px;
+}
+
+.footer_container{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:20px;
+}
+
+.correo_container{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.correo_container input{
+
+    padding:10px 15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+
+    width:250px;
+}
+
+.redes{
+
+    display:flex;
+    gap:15px;
+}
+
+.redes img{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    transition:0.3s;
+
+    cursor:pointer;
+}
+
+.redes img:hover{
+
+    transform:scale(1.1);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media screen and (max-width:1200px){
+
+    .perfil,
+    .habilidades,
+    .proyectos,
+    .experiencia{
+        width:95%;
+    }
+
+    .perfil_foto img{
+        width:150px;
+        height:150px;
+    }
+}
+
+/* ================= TABLET ================= */
+
+@media screen and (max-width:768px){
+
+    body{
+        padding-top:140px;
+    }
+
+    .header_container{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav_menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .perfil_container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer_container{
+        flex-direction:column;
+    }
+
+    .item_experiencia{
+        flex-direction:column;
+    }
+
+    .anio{
+        width:100%;
+    }
+
+    .correo_container{
+        flex-direction:column;
+    }
+
+    .correo_container input{
+        width:100%;
+        max-width:350px;
+    }
+}
+
+/* ================= CELULARES ================= */
+
+@media screen and (max-width:480px){
+
+    body{
+        padding-top:160px;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .nav_menu{
+        width:100%;
+    }
+
+    .perfil,
+    .habilidades,
+    .proyectos,
+    .experiencia{
+        padding:20px;
+    }
+
+    .perfil_foto img{
+        width:120px;
+        height:120px;
+    }
+
+    .logo{
+        font-size:1.3rem;
+    }
+
+    .perfil_info h1{
+        font-size:1.4rem;
+    }
+}

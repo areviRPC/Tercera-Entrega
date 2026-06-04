@@ -1,0 +1,585 @@
+/* ================================================= */
+/* RESET */
+/* ================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg-main:#0f172a;
+    --bg-panel:#1e293b;
+    --bg-card:#273549;
+
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+
+    --border:#3b4b61;
+
+    --text:#f8fafc;
+    --text-secondary:#cbd5e1;
+
+    --shadow:0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* ================================================= */
+/* BODY */
+/* ================================================= */
+
+body{
+
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #172554
+    );
+
+    color:var(--text);
+
+    min-height:100vh;
+}
+
+/* ================================================= */
+/* APP LAYOUT */
+/* ================================================= */
+
+.app-container{
+
+    display:grid;
+
+    grid-template-columns:350px 1fr;
+
+    min-height:100vh;
+}
+
+/* ================================================= */
+/* SIDEBAR */
+/* ================================================= */
+
+.sidebar{
+
+    background:rgba(30,41,59,0.97);
+
+    backdrop-filter:blur(10px);
+
+    border-right:1px solid var(--border);
+
+    padding:30px;
+
+    overflow-y:auto;
+
+    box-shadow:var(--shadow);
+}
+
+.sidebar h1{
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+
+    color:white;
+}
+
+.subtitle{
+
+    color:var(--text-secondary);
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+}
+
+.section{
+
+    margin-bottom:30px;
+}
+
+.section h2{
+
+    margin-bottom:15px;
+
+    font-size:1.1rem;
+
+    color:white;
+}
+
+/* ================================================= */
+/* UPLOAD */
+/* ================================================= */
+
+.upload-label{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+
+    background:var(--bg-card);
+
+    padding:18px;
+
+    border-radius:16px;
+
+    border:1px solid var(--border);
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.upload-label:hover{
+
+    transform:translateY(-2px);
+
+    background:#334155;
+}
+
+.upload-label input{
+
+    display:none;
+}
+
+/* ================================================= */
+/* INPUTS */
+/* ================================================= */
+
+.input-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+}
+
+.input-group label{
+
+    color:var(--text-secondary);
+
+    font-size:14px;
+}
+
+.input-group input{
+
+    background:#111827;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    color:white;
+
+    padding:12px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+.input-group input:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 3px rgba(37,99,235,0.25);
+}
+
+/* ================================================= */
+/* BOTONES */
+/* ================================================= */
+
+.actions{
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+button{
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.primary-btn{
+
+    background:var(--primary);
+
+    color:white;
+}
+
+.primary-btn:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-2px);
+}
+
+.secondary-btn{
+
+    background:#374151;
+
+    color:white;
+}
+
+.secondary-btn:hover{
+
+    background:#4b5563;
+
+    transform:translateY(-2px);
+}
+
+/* ================================================= */
+/* STATS */
+/* ================================================= */
+
+.stats{
+
+    background:var(--bg-card);
+
+    border-radius:16px;
+
+    padding:20px;
+
+    border:1px solid var(--border);
+}
+
+.stats p{
+
+    margin-bottom:10px;
+
+    color:var(--text-secondary);
+}
+
+/* ================================================= */
+/* MAIN CONTENT */
+/* ================================================= */
+
+.main-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+}
+
+/* ================================================= */
+/* TABS */
+/* ================================================= */
+
+.tabs{
+
+    display:flex;
+
+    background:rgba(30,41,59,0.97);
+
+    border-bottom:1px solid var(--border);
+
+    padding:0 20px;
+}
+
+.tab-btn{
+
+    background:transparent;
+
+    color:var(--text-secondary);
+
+    border-radius:0;
+
+    padding:18px 24px;
+}
+
+.tab-btn:hover{
+
+    color:white;
+}
+
+.tab-btn.active{
+
+    color:white;
+
+    border-bottom:4px solid var(--primary);
+}
+
+/* ================================================= */
+/* TAB CONTENT */
+/* ================================================= */
+
+.tab-content{
+
+    display:none;
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:25px;
+}
+
+.tab-content.active{
+
+    display:block;
+}
+
+/* ================================================= */
+/* CALIBRADOR */
+/* ================================================= */
+
+.editor-container{
+
+    width:100%;
+
+    height:calc(100vh - 120px);
+
+    background:#0b1220;
+
+    border-radius:20px;
+
+    border:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+}
+
+.editor-container img{
+
+    max-width:100%;
+
+    max-height:100%;
+
+    display:block;
+}
+
+/* ================================================= */
+/* PREVIEW */
+/* ================================================= */
+
+.preview-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(260px,1fr));
+
+    gap:25px;
+}
+
+.preview-card{
+
+    background:var(--bg-panel);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+    transition:0.3s;
+}
+
+.preview-card:hover{
+
+    transform:translateY(-4px);
+}
+
+.preview-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:contain;
+
+    background:#0b1220;
+}
+
+.preview-info{
+
+    padding:15px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+.preview-name{
+
+    color:var(--text-secondary);
+
+    word-break:break-word;
+
+    font-size:13px;
+}
+
+.download-single-btn{
+
+    background:var(--primary);
+
+    color:white;
+}
+
+.download-single-btn:hover{
+
+    background:var(--primary-hover);
+}
+
+/* ================================================= */
+/* SCROLLBAR */
+/* ================================================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+    height:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#475569;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#64748b;
+}
+
+/* ================================================= */
+/* TABLET */
+/* ================================================= */
+
+@media screen and (max-width:1199px){
+
+    .app-container{
+
+        grid-template-columns:280px 1fr;
+    }
+
+    .sidebar{
+
+        padding:20px;
+    }
+
+    .preview-grid{
+
+        grid-template-columns:
+        repeat(auto-fill,minmax(220px,1fr));
+    }
+}
+
+/* ================================================= */
+/* CELULAR */
+/* ================================================= */
+
+@media screen and (max-width:768px){
+
+    .app-container{
+
+        display:flex;
+
+        flex-direction:column;
+    }
+
+    .sidebar{
+
+        border-right:none;
+
+        border-bottom:1px solid var(--border);
+    }
+
+    .input-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .tabs{
+
+        justify-content:center;
+    }
+
+    .tab-btn{
+
+        flex:1;
+    }
+
+    .editor-container{
+
+        height:60vh;
+    }
+
+    .preview-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+/* ================================================= */
+/* CELULARES PEQUEÑOS */
+/* ================================================= */
+
+@media screen and (max-width:480px){
+
+    .sidebar{
+
+        padding:15px;
+    }
+
+    .sidebar h1{
+
+        font-size:1.5rem;
+    }
+
+    .tab-content{
+
+        padding:15px;
+    }
+
+    .editor-container{
+
+        height:50vh;
+    }
+
+    button{
+
+        width:100%;
+    }
+}

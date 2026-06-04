@@ -1,0 +1,261 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+    --primary-color: #4110b3;       /* ¡Ajustado! Ahora los elementos primarios serán blancos */
+    --secondary-color: #3b82f6;     
+    --accent-color: #38bdf8;        
+    --text-dark: #f1f5f9;           
+    --text-light: #94a3b8;          
+    --bg-light: #0b0f19;            
+    --card-border: #1e293b;         
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+} 
+
+
+/* Alineación general justificada para bloques de texto */
+.text-justify {
+    text-align: justify;
+}
+
+/* ==========================================================================
+   2. ENCABEZADO / HEADER CARD
+   ========================================================================== */
+.header-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor adaptativo de la imagen de perfil (Avatar) */
+.avatar-container {
+    width: 130px;
+    height: 130px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--accent-color);
+}
+
+.avatar-placeholder {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.role-title {
+    color: var(--accent-color);
+}
+
+/* Etiquetas tecnológicas del perfil */
+.badge-tech {
+    background-color: rgba(56, 189, 248, 0.12);
+    color: var(--accent-color);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Sección de datos de contacto */
+.contact-info {
+    color: #cbd5e1;
+}
+
+.contact-info a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+.contact-info a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. SECCIONES Y ESTRUCTURA DE TARJETAS
+   ========================================================================== */
+.section-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Línea decorativa debajo de los títulos de sección */
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 45px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    border-radius: 2px;
+}
+
+/* Contenedores laterales (Perfil y Habilidades) */
+.info-card-body {
+    background-color: #111827;      /* ¡CAMBIADO! Fondo oscuro para la tarjeta lateral */
+    border: 1px solid var(--card-border);
+}
+
+/* Tarjetas individuales de Experiencia y Educación */
+.cv-card {
+    background-color: #111827;      /* ¡CAMBIADO! Fondo oscuro para las tarjetas de contenido */
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto Hover estilizado para fondo oscuro */
+.cv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.08); /* Sutil brillo azul al pasar el cursor */
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.cv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+/* Tipografías dentro de las tarjetas */
+.job-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.15rem;
+}
+
+.company-name {
+    color: var(--secondary-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.study-type {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Etiquetas de fechas */
+.cv-date {
+    font-size: 0.85rem;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.card-intro-text {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Listas internas de tareas */
+.card-list {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.card-list li {
+    margin-bottom: 0.4rem;
+}
+
+/* Etiquetas de habilidades (Píldoras) */
+.skill-tag {
+    background-color: #1e293b;      /* ¡CAMBIADO! Fondo oscuro para los tags */
+    border: 1px solid #334155;      /* Bordes integrados */
+    color: #e2e8f0;                 /* Texto claro */
+    padding: 0.4rem 0.85rem;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.skill-tag:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. RESPONSIVIDAD (3 NIVELES DE DISEÑO ADAPTATIVO)
+   ========================================================================== */
+
+/* --- NIVEL 1: Dispositivos Móviles (Pantallas inferiores a 768px) --- */
+@media (max-width: 767.98px) {
+    .header-card {
+        padding: 1.75rem 1.25rem;
+    }
+    
+    .avatar-container {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 1.25rem;
+    }
+
+    .cv-date {
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .contact-info {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.25rem;
+    }
+}
+
+/* --- NIVEL 2: Tablets / Dispositivos Medianos (Entre 768px y 1024px) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .header-card {
+        padding: 2rem;
+    }
+    
+    .avatar-container {
+        width: 115px;
+        height: 115px;
+    }
+
+    .contact-info {
+        text-align: right;
+        font-size: 0.85rem !important;
+    }
+}
+
+/* --- NIVEL 3: Escritorios y Pantallas Grandes (Superiores a 1024px) --- */
+@media (min-width: 1024.02px) {
+    .container {
+        max-width: 1180px;
+    }
+    
+    .contact-info {
+        text-align: right;
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+        padding-left: 1.5rem;
+    }
+}

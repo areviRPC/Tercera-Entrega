@@ -1,0 +1,150 @@
+/* SCROLLER */
+/* horizontal scroll snap */
+.carousel {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+  
+  /* snap to center */  
+  & li {
+    scroll-snap-align: center;
+  }
+}
+
+
+/* SCROLL BUTTONS */
+/* create buttons by selecting them and adding content */
+.carousel {
+  &::scroll-button(*) {
+    /* make them round and easy to press */
+    inline-size: 48px;
+    aspect-ratio: 1;
+    border-radius: 1e3px;
+    border: 2px solid #999;
+    
+    /* space from content */
+    margin: 5px;
+  }
+  
+  &::scroll-button(*):focus-visible {
+    outline-offset: 5px;
+  }
+  
+  &::scroll-button(*):not(:disabled):is(:hover, :active) {
+    background-color: Canvas;
+  }
+  
+  &::scroll-button(*):not(:disabled):active {
+    scale: 90%;
+  }
+  
+  &::scroll-button(left) {
+    content: "⬅" / "Scroll Left";
+    grid-area: left; /* place markers in parent grid area */
+  }
+  
+  &::scroll-button(right) {
+    content: "⮕" / "Scroll Right";
+    grid-area: right;
+  }
+}
+
+.carousel {
+  &::scroll-button(*) {
+    /* make them round and easy to press */
+    inline-size: 48px;
+    aspect-ratio: 1;
+    border-radius: 1e3px;
+    border: 2px solid #999999;
+    
+    /* space from content */
+    margin: 5px;
+  }
+  
+  &::scroll-button(*):focus-visible {
+    outline-offset: 5px;
+  }
+  
+  &::scroll-button(*):not(:disabled):is(:hover, :active) {
+    background-color: Canvas;
+  }
+  
+  &::scroll-button(*):not(:disabled):active {
+    scale: 90%;
+  }
+  
+  &::scroll-button(left) {
+    content: "⬅" / "Scroll Left";
+    grid-area: left; /* place markers in parent grid area */
+  }
+  
+  &::scroll-button(right) {
+    content: "⮕" / "Scroll Right";
+    grid-area: right;
+  }
+}
+
+
+@layer support.demo {
+
+  
+  .scroll-layout {
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    
+    grid-template-areas: 
+        "scroll scroll scroll"
+        "left markers right";
+        grid-template-columns: auto 1fr auto;
+
+    .carousel {
+        grid-area: scroll;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+  }
+  
+  .carousel {
+    max-inline-size: 80cqi;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+  }
+
+.content {
+    display: flex;
+    gap: 15px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    width: max-content;
+}
+
+.content li {
+    flex: 0 0 300px;
+
+    height: 100%;
+
+    border: 3px solid #181616;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    scroll-snap-align: center;
+}
+
+.content li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    display: block;
+}
+}
